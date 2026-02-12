@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to sophisticated dark brown and beige palette for classy look */
+  --background: #faf8f5; /* Soft warm beige background */
+  --foreground: #2d1810; /* Rich dark brown for text */
+  --card: #f5f2ed; /* Light beige for cards */
+  --card-foreground: #2d1810; /* Rich dark brown text on cards */
+  --popover: #faf8f5; /* Soft beige popover background */
+  --popover-foreground: #2d1810; /* Rich dark brown popover text */
+  --primary: #4a2c17; /* Deep dark brown primary */
+  --primary-foreground: #faf8f5; /* Soft beige text on primary */
+  --secondary: #ede7df; /* Warm light beige secondary */
+  --secondary-foreground: #2d1810; /* Rich dark brown text on secondary */
+  --muted: #f0ebe3; /* Muted warm beige */
+  --muted-foreground: #6b4423; /* Medium brown for muted text */
+  --accent: #5d3a22; /* Slightly lighter dark brown accent */
+  --accent-foreground: #faf8f5; /* Soft beige text on accent */
+  --destructive: #b91c1c; /* Classic red for errors */
+  --destructive-foreground: #faf8f5; /* Soft beige text on destructive */
+  --border: #e5ddd3; /* Light beige borders */
+  --input: #faf8f5; /* Soft beige input backgrounds */
+  --ring: #4a2c17; /* Dark brown focus ring */
+  --chart-1: #f5f2ed;
+  --chart-2: #ede7df;
+  --chart-3: #4a2c17;
+  --chart-4: #5d3a22;
+  --chart-5: #b91c1c;
+  --radius: 0.75rem;
+  --sidebar: #f5f2ed;
+  --sidebar-foreground: #2d1810;
+  --sidebar-primary: #4a2c17;
+  --sidebar-primary-foreground: #faf8f5;
+  --sidebar-accent: #ede7df;
+  --sidebar-accent-foreground: #2d1810;
+  --sidebar-border: #e5ddd3;
+  --sidebar-ring: #4a2c17;
+}
+
+.dark {
+  /* Enhanced dark mode with sophisticated brown tones */
+  --background: #1a0f08; /* Deep dark brown background */
+  --foreground: #f5f2ed; /* Light beige text */
+  --card: #241509; /* Dark brown cards */
+  --card-foreground: #f5f2ed; /* Light beige text on cards */
+  --popover: #241509; /* Dark brown popover */
+  --popover-foreground: #f5f2ed; /* Light beige popover text */
+  --primary: #d4c4b0; /* Warm beige primary in dark mode */
+  --primary-foreground: #1a0f08; /* Deep dark brown text on primary */
+  --secondary: #3d2817; /* Medium dark brown secondary */
+  --secondary-foreground: #f5f2ed; /* Light beige text on secondary */
+  --muted: #3d2817; /* Medium dark brown for muted elements */
+  --muted-foreground: #a89580; /* Light brown for muted text */
+  --accent: #d4c4b0; /* Warm beige accent */
+  --accent-foreground: #1a0f08; /* Deep dark brown text on accent */
+  --destructive: #dc2626; /* Bright red for errors */
+  --destructive-foreground: #f5f2ed; /* Light beige text on destructive */
+  --border: #3d2817; /* Medium dark brown borders */
+  --input: #241509; /* Dark brown input backgrounds */
+  --ring: #d4c4b0; /* Warm beige focus ring */
+}
+
+@theme inline {
+  /* Updated font variables to use DM Sans */
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-dm-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Added minimalistic utility classes */
+  .font-display {
+    font-family: var(--font-dm-sans);
+    font-weight: 700;
+  }
+
+  .shadow-minimal {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+
+  .shadow-soft {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  .transition-smooth {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
